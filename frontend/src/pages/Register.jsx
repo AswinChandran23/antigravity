@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../context/NotificationContext';
-import { DollarSign, Mail, Lock, Eye, EyeOff, User, ArrowRight } from 'lucide-react';
+import { DollarSign, Mail, Lock, Eye, EyeOff, User, ArrowRight, ArrowLeft } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -55,7 +55,16 @@ export default function Register() {
 
       {/* Right side */}
       <div className="flex-1 flex items-center justify-center p-8 bg-gray-50 dark:bg-dark-950">
-        <div className="w-full max-w-md animate-slide-up">
+        <div className="w-full max-w-md animate-slide-up relative">
+          <button 
+            type="button"
+            onClick={() => navigate(-1)} 
+            className="mb-8 flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back
+          </button>
+
           <div className="lg:hidden flex items-center gap-3 mb-8">
             <div className="w-10 h-10 rounded-xl gradient-success flex items-center justify-center">
               <DollarSign className="w-6 h-6 text-white" />
